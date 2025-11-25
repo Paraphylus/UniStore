@@ -26,7 +26,13 @@ const HotpotSection = ({ chefs, onOrder, onDeleteChef, currentUserId }) => {
   if (activeChefs.length === 0) return (
     <div className="mb-8">
       <div className="flex items-center gap-2 mb-4"><Flame className="w-5 h-5 text-orange-500 animate-pulse" /><h2 className="text-xl font-bold text-white">Hotpot <span className="text-sm font-normal text-slate-400">(Live cooks)</span></h2></div>
-      <div className="p-6 bg-slate-800/50 rounded-xl border border-slate-700 text-center"><Utensils className="w-8 h-8 text-slate-600 mx-auto mb-2" /><p className="text-slate-400">Kitchens are closed right now.</p><p className="text-xs text-slate-500 mt-1">Check back later for live cooks!</p></div>
+      <div className="p-6 bg-slate-800/50 rounded-xl border border-slate-700 text-center">
+          <Utensils className="w-8 h-8 text-slate-600 mx-auto mb-2" />
+          <p className="text-slate-400">Kitchens are closed right now.</p>
+          <p className="text-xs text-slate-500 mt-2">
+            Be the first to cook! Click <span className="text-orange-500 font-bold">Start Cooking</span> above.
+          </p>
+      </div>
     </div>
   );
 
@@ -56,7 +62,16 @@ const HotpotSection = ({ chefs, onOrder, onDeleteChef, currentUserId }) => {
           </div>
         ))}
       </div>
-      <p className="text-center text-xs text-slate-500 mt-1 opacity-80">Tap a cook to see their menu & order 🍲</p>
+      
+      {/* NEW: Explainer Text */}
+      <div className="text-center mt-4 space-y-1">
+        <p className="text-xs text-slate-300 font-medium opacity-90">Tap a cook to see their menu & order 🍲</p>
+        <p className="text-[10px] text-slate-500 max-w-xs mx-auto leading-relaxed">
+            <span className="text-indigo-400 font-bold">NiteBite</span> lets students sell homemade late-night meals. 
+            <br />
+            Want to be a chef? Click <span className="font-bold text-orange-500 border border-orange-500/30 px-1 rounded bg-orange-500/10">Start Cooking</span> in the navbar!
+        </p>
+      </div>
 
       {selectedChef && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={() => setSelectedChef(null)}>
