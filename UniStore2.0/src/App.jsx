@@ -20,9 +20,9 @@ import AddItemModal from './components/AddItemModal';
 import AddChefModal from './components/AddChefModal';
 import ProfileSettingsModal from './components/ProfileSettingsModal';
 
-import { auth, db } from "./firebase"; // Added db import
+import { auth, db } from "./firebase"; 
 import { onAuthStateChanged } from "firebase/auth";
-import { doc, getDoc } from "firebase/firestore"; // Added Firestore imports
+import { doc, getDoc } from "firebase/firestore"; 
 import { 
   fetchItems, 
   addItemToDb, 
@@ -126,7 +126,8 @@ const App = () => {
     }
   }, [user, activeTab]); 
 
-  // ... Handlers remain largely the same ...
+  // --- HANDLERS ---
+
   const handleAddItem = async (newItemData) => {
     const tempId = Date.now();
     const tempItem = { ...newItemData, id: tempId };
@@ -216,7 +217,9 @@ const App = () => {
         return;
     }
     const text = `Hi! I'm interested in buying "${item.title}" listed on UniStore for ₹${item.price}. Is it still available?`;
-    window.open(`https://wa.me/${cleanPhone(item.sellerPhone)}?text=${encodeURIComponent(text)}`, '_blank');
+    // Updated to generic wa.me link
+    const url = `https://wa.me/${cleanPhone(item.sellerPhone)}?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
     
     const newOrder = { 
         title: item.title, 
@@ -247,7 +250,9 @@ const App = () => {
         return;
     }
     const text = `Hi ${chef.name}! I'd like to order "${menuItem.name}" (₹${menuItem.price}) from your menu.`;
-    window.open(`https://wa.me/${cleanPhone(chef.sellerPhone)}?text=${encodeURIComponent(text)}`, '_blank');
+    // Updated to generic wa.me link
+    const url = `https://wa.me/${cleanPhone(chef.sellerPhone)}?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
     
     const newOrder = { 
         title: menuItem.name, 
@@ -349,6 +354,9 @@ const App = () => {
           </div>
         )}
         
+        {/* NEW SUBHEADING */}
+        <h2 className={`text-lg font-bold mb-4 ${activeTab === 'nitebite' ? 'text-slate-300' : 'text-gray-800'}`}>Things you might like</h2>
+
         {dataLoading ? (
             <div className="text-center py-20 text-gray-500">Loading UniStore...</div>
         ) : filteredItems.length > 0 ? (

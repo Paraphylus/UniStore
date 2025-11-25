@@ -18,7 +18,6 @@ const HotpotSection = ({ chefs, onOrder, onDeleteChef, currentUserId }) => {
   const handleDelete = (e, chef) => {
       e.stopPropagation();
       if(window.confirm("Stop cooking? This will remove your listing and clear your received orders.")) {
-          // Pass both ID and SellerID
           onDeleteChef(chef.id, chef.sellerId);
           if (selectedChef?.id === chef.id) setSelectedChef(null);
       }
@@ -34,11 +33,10 @@ const HotpotSection = ({ chefs, onOrder, onDeleteChef, currentUserId }) => {
   return (
     <div className="mb-8">
       <div className="flex items-center gap-2 mb-4"><Flame className="w-5 h-5 text-orange-500 animate-pulse" /><h2 className="text-xl font-bold text-white">Hotpot <span className="text-sm font-normal text-slate-400">(Live cooks)</span></h2></div>
-      <div className="flex overflow-x-auto gap-4 pb-4 scrollbar-hide">
+      
+      <div className="flex overflow-x-auto gap-4 pb-2 scrollbar-hide">
         {activeChefs.map(chef => (
           <div key={chef.id} onClick={() => setSelectedChef(chef)} className="flex-shrink-0 flex flex-col items-center gap-2 cursor-pointer group relative">
-            
-            {/* DELETE BUTTON */}
             {chef.sellerId === currentUserId && (
                 <button 
                     onClick={(e) => handleDelete(e, chef)}
@@ -48,7 +46,6 @@ const HotpotSection = ({ chefs, onOrder, onDeleteChef, currentUserId }) => {
                     <X className="w-3 h-3" />
                 </button>
             )}
-
             <div className={`w-16 h-16 rounded-full p-[2px] bg-gradient-to-tr ${chef.isOpen ? chef.ring : 'from-slate-600 to-slate-700'} transition-all`}>
               <img src={chef.image} alt={chef.name} className={`w-full h-full rounded-full bg-slate-900 border-2 border-slate-900 object-cover ${!chef.isOpen && 'opacity-50'}`} />
             </div>
@@ -59,6 +56,8 @@ const HotpotSection = ({ chefs, onOrder, onDeleteChef, currentUserId }) => {
           </div>
         ))}
       </div>
+      <p className="text-center text-xs text-slate-500 mt-1 opacity-80">Tap a cook to see their menu & order 🍲</p>
+
       {selectedChef && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={() => setSelectedChef(null)}>
           <div className="bg-slate-800 border border-slate-700 rounded-2xl w-full max-w-sm p-6 relative" onClick={e => e.stopPropagation()}>
@@ -87,8 +86,6 @@ const HotpotSection = ({ chefs, onOrder, onDeleteChef, currentUserId }) => {
                 ))}
               </div>
             </div>
-            
-            {/* Modal Delete Button */}
             {selectedChef.sellerId === currentUserId && (
                 <button 
                     onClick={(e) => handleDelete(e, selectedChef)}

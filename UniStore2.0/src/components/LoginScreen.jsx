@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Store, Mail, ChevronRight } from 'lucide-react';
-import { loginWithGoogle } from '../utils/firebaseFunctions'; // Import helper
+import { loginWithGoogle } from '../utils/firebaseFunctions';
 
 const LoginScreen = ({ onLogin }) => {
   const [isLoading, setIsLoading] = useState(false);
@@ -24,11 +24,12 @@ const LoginScreen = ({ onLogin }) => {
           <div className="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg transform -rotate-6">
             <Store className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">UniStore<span className="text-blue-600">2.0</span></h1>
+          <h1 className="text-3xl font-bold text-gray-800 mb-2 tracking-tight">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-800 via-blue-600 to-cyan-500">Uni</span>Store
+          </h1>
           <p className="text-gray-500">Campus Marketplace & Night Canteen</p>
         </div>
         <div className="p-8">
-            {/* GOOGLE LOGIN BUTTON */}
             <button 
               onClick={handleGoogleLogin}
               disabled={isLoading}
@@ -43,17 +44,6 @@ const LoginScreen = ({ onLogin }) => {
                 </>
               )}
             </button>
-            
-            <div className="relative my-6">
-                <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-gray-200"></div></div>
-                <div className="relative flex justify-center text-sm"><span className="px-2 bg-white text-gray-500">Demo Access</span></div>
-            </div>
-
-            {/* KEEPING THIS FOR DEMO/TESTING IF GOOGLE FAILS */}
-             <button className="w-full bg-gray-100 hover:bg-gray-200 text-gray-600 font-medium py-3 rounded-xl transition-all" onClick={() => alert("Please use Google Sign In for full database features")}>
-                Guest View
-            </button>
-
         </div>
         <div className="bg-gray-50 p-4 text-center text-xs text-gray-500">
           By continuing, you agree to UniStore's Terms & Privacy Policy.
